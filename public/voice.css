@@ -1,0 +1,80 @@
+/* Voice input – 03 */
+.write .typing{position:relative;gap:0;align-items:center;min-height:52px}
+.write .typing textarea{font-size:max(var(--tx),16px);margin-block:8px;line-height:1.48;overflow-y:auto;min-width:0}
+.write .typing textarea::placeholder{color:#697486;font-size:min(1em,17px)}
+.write .typing .round,.vMic{align-self:end}
+.vMic{height:44px;width:44px;flex:none;position:relative;isolation:isolate;color:#2856cb;border-radius:50%}
+.vMic:before{content:"";position:absolute;inset:3px;background:#e5ebfd;border-radius:50%;z-index:-1}
+.vMic svg{stroke-width:1.9}.write .typing.nonempty .vMic{color:#536582}.write .typing.nonempty .vMic:before{background:none}
+.write .typing:has(.vMic):not(.nonempty) .round,.write .typing.nonempty .vHold{display:none}
+.vHold{position:absolute;inset:0 49px 0 0;border-radius:24px 0 0 24px;z-index:1;touch-action:none;-webkit-touch-callout:none;user-select:none;cursor:text}
+.vHold.down{background:#315bcf0b}
+.vStage{position:absolute;z-index:4;bottom:0;left:0;width:100%;background:white;border-top:1px solid #dfe5ed;box-shadow:0 -7px 16px #26416f08;isolation:isolate;border-radius:21px 21px 0 0;padding:13px var(--x) max(13px,env(safe-area-inset-bottom));max-height:100%;overflow:auto}
+.vStage[hidden],.vNotice[hidden],.vHold[hidden]{display:none}
+.vStage :is(button,span){white-space:normal}.vStage button{min-height:46px;font-size:min(17px,max(16px,1em))}
+.vStatus{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:var(--aux);margin:0 0 10px;line-height:1.4}
+.vStatus b{display:flex;align-items:center;gap:6px;font-weight:560}.vStatus .private{color:var(--sub);font-size:max(13px,.94em);display:flex;gap:4px;align-items:center}
+.vStatus .time{font-variant-numeric:tabular-nums;font-size:1em;font-weight:480;color:#464f63}
+.vDot{height:8px;width:8px;border-radius:100%;background:#dc4232;display:inline-block;margin-right:2px;flex:none}
+.vTargets{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.vTarget{min-height:50px;display:flex;align-items:center;justify-content:center;flex:1;gap:6px;color:#404d63;background:#f2f4f8;box-shadow:inset 0 0 0 1px #e7eaf1;border-radius:15px;font-size:var(--aux);font-weight:510}
+.vTarget[data-to=edit]{color:var(--dark);background:#eef3ff;box-shadow:inset 0 0 0 1px #dfe7fd}
+.vStage.cancel .vTarget[data-to=cancel]{color:white;background:#bb322f;box-shadow:none}
+.vStage.editing .vTarget[data-to=edit]{color:white;background:var(--blue);box-shadow:none}
+.vWave{height:34px;display:flex;align-items:center;justify-content:center;color:var(--blue);margin:0 0 9px;gap:3px;overflow:hidden}
+.vWave i{display:block;width:3px;border-radius:3px;background:currentColor;flex-shrink:0}
+.vWave i:nth-child(-n+4),.vWave i:nth-last-child(-n+4){opacity:.55}
+.vStage.cancel .vWave{color:#bb322f}
+.vCue{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:24px;gap:7px;background:#e9efff;color:#214ab0;font-size:max(16px,.98em);font-weight:555;line-height:1.4;text-align:center;padding:6px}
+.vStage.cancel .vCue{color:#aa2525;background:#fff0ee}.vStage.editing .vCue{background:#e6efff}
+.vCue svg{stroke-width:2}
+.vButtons{display:flex;align-items:stretch;justify-content:start;gap:10px;margin:12px 0 0}
+.vButtons>.soft{min-width:32%}.vButtons>.primary{padding-inline:11px}
+.vButtons .plain{color:var(--dark);font-weight:550;border-radius:14px;background:#eaf0ff;flex:1;padding:7px}
+.vProgress{height:18px;width:18px;border:2px solid #d3dff9;border-top-color:#3059ca;border-right-color:#3059ca;border-radius:50%;animation:vspin .9s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.vCopy{font-size:var(--aux);line-height:1.52;text-wrap:pretty;color:#525f73}
+.vCopy .unit{white-space:nowrap}.vStage h3{color:var(--ink);margin:0 0 5px;font-weight:580;font-size:1em;display:flex;gap:6px;align-items:center}
+.vStage h3 .ic{color:var(--dark)}.vStage h3 .err{color:#ba3636}
+.vResult{line-height:1.5;max-height:5.9em;overflow:auto;white-space:pre-wrap;background:var(--surface);padding:9px 11px;border-radius:11px;margin-bottom:8px;overflow-wrap:anywhere}
+.vNotice{display:flex;align-items:center;gap:6px;font-size:var(--aux);padding:9px 6px 0;color:#324969;line-height:1.45}
+.vNotice svg{color:var(--blue)}
+.voiceOn .bar,.voiceOn .sc{pointer-events:none}
+.voiceOn .write{visibility:hidden}
+.vStage button:focus-visible,.vMic:focus-visible{outline:2px solid var(--dark);outline-offset:0}
+.voiceOn .sc.dialogue{mask-image:linear-gradient(to bottom,#000 calc(100% - var(--vcover,80px)),transparent calc(100% - var(--vcover,80px) + 18px))}
+.vStage.recording{user-select:none;pointer-events:none;touch-action:none}
+.voiceOn .vHold{visibility:visible;pointer-events:none}
+.vStage.waiting .vButtons .primary{background:#edf2fe;color:var(--dark)}
+.vStage.waiting .vButtons .soft{background:var(--surface)}
+.vStage .vSmall{font-size:var(--meta);color:var(--sub);margin-top:8px}
+.vStage .vMeter{display:flex;align-items:center;gap:7px}
+.vStage .vMeter .vWave{flex:1;margin:0;height:34px}
+.sc.dialogue:has(.vIntro){display:flex;flex-direction:column;cursor:text}
+.vIntro{margin-top:auto;padding:16px 0 12px}
+.vIntro .reply{font-size:1em}
+@media(max-width:360px){.vTarget{gap:3px;font-size:min(16px,var(--aux))}.vTarget svg{width:16px}.vButtons{gap:8px}.vButtons .soft{padding-inline:9px}.vStatus .private{font-size:min(15px,max(13px,.94em))}.vWave{gap:2.5px}.vCue{font-size:min(18px,max(16px,.98em))}.write .typing textarea::placeholder{font-size:min(16px,1em)}}
+@media(max-height:410px){.vStage{padding-block:8px}.vStatus,.vTargets,.vWave{margin-bottom:6px}.vWave{height:27px}.vButtons{margin-top:7px}.vResult{max-height:3.8em}.vStage .vTargets{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.vStage .vWave i,.vStage .vProgress{animation:none!important}}
+
+.vStage .vCopy{line-break:strict}
+.write .typing.nonempty .vMic{align-self:flex-end}.vStage .vTarget{white-space:nowrap}
+@media(max-height:400px){.vStage .vTarget{min-height:45px}.vStage .vCue{min-height:46px}}
+.write .typing.nonempty{padding-left:12px}.vStage h3 .err svg{color:#b33a30}
+
+.talk{position:relative}
+.vTarget{min-width:0}
+.vStage p{margin:0}
+.vStage .time{width:auto}
+.vStage .vResult{user-select:text}
+@media(min-width:990px){.vStage{bottom:26px}}
+.toneRow{display:block;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:5px 0 13px}
+.toneHead{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:44px}
+.toneHead b{font-weight:480;line-height:1.4}
+.toneToggle{flex:none;width:46px;height:28px;padding:3px;display:flex;align-items:center;border-radius:16px;background:#8893a4}
+.toneKnob{display:block;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 1px 3px #0d20331f}
+.toneRow[aria-checked=true] .toneToggle{justify-content:flex-end;background:var(--blue)}
+.toneTip{font-size:var(--aux);line-height:1.54;display:block;color:var(--sub);text-wrap:pretty;margin-top:1px}
+.toneTip span{white-space:nowrap}
+.sheetBody h3.toneGroup{font-size:var(--aux);margin:20px 0 0;font-weight:500;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){.vWave i{height:5px!important}.vWave i:nth-child(3n){height:10px!important}}

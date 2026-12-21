@@ -1,0 +1,30 @@
+{
+  "name": "cupslink",
+  "description": "传声筒 · 在本地写一封信，等对方方便时送达。",
+  "license": "MIT",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "speech:install": "node scripts/speech-install.mjs",
+    "speech:check": "node scripts/speech-check.mjs",
+    "speech:browser": "node scripts/speech-browser.mjs",
+    "speech:branches": "node scripts/speech-branches.mjs",
+    "speech:study": "node scripts/feeling-study.mjs",
+    "stop": "node control.mjs stop",
+    "restart": "node control.mjs restart",
+    "status": "node control.mjs status",
+    "test:browser": "node scripts/bay-browser.mjs"
+  },
+  "optionalDependencies": {
+    "sherpa-onnx-node": "2.0.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

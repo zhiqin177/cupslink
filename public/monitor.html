@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>运行状态 · 传声筒</title><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/talk.svg">
+</head>
+<body class="monitor"><main>
+  <header><a href="/"><span data-icon="back"></span>传声筒</a><span data-icon="activity"></span></header>
+  <div class="line"><h1>运行状态</h1><h2 id="health" role="status"><span data-icon="check"></span><span id="summary">检查连接中…</span></h2></div>
+  <div class="healthRow">
+    <section>进程<strong id="process">—</strong></section>
+    <section>本地存储<strong id="store">—</strong></section>
+    <section>投递队列<strong id="queue">—</strong></section>
+  </div>
+  <p id="heartbeat"></p>
+  <p><b>每 2 秒刷新 · 仅本机可见</b></p>
+  <p class="muted">此页只检查进程、SQLite 完整性与投递心跳，不展示使用记录或消息内容。</p>
+  <button id="check" class="primary"><span data-icon="activity"></span>立即检查</button>
+  <div class="history" aria-hidden="true"></div>
+</main><script type="module" src="/monitor.js"></script></body>
+</html>
