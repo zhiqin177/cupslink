@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/assets/talk-192.png" width="60" alt=""><br>
+  <img src="public/assets/logo.svg" width="60" alt=""><br>
   Cupslink · 传声筒
 </h1>
 

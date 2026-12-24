@@ -40,6 +40,6 @@ export const thread=`<svg class="threadLine" viewBox="0 0 240 65" fill="currentC
   <path d="M0 42C52 -8 83 12 128 35S209 67 240 18C217 67 172 62 125 40S54 5 0 42Z"/>
   <path opacity=".5" d="M0 47C94 -38 111 90 233 37C111 94 92 -33 0 47Z"/>
 </svg>`
-export const hero='<div class="whisperHero" role="img" aria-label="两句相向的悄悄话叠成一颗纸心">'+thread+'<div class="fold">'+image()+'<svg viewBox="0 0 750 750" aria-hidden="true"><path class="glance" pathLength="1" d="M108 458C146 398 265 348 345 361C477 385 619 220 510 176" stroke="#fffff4" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div></div>'
+export const hero='<div class="whisperHero" role="img" aria-label="两句相向的悄悄话叠成一颗纸心"><div class="fold"><img class="paperHeart" src="/assets/logo.svg?v=lift10" width="1126" height="968" alt="" draggable="false"><svg viewBox="44 142 1126 968" aria-hidden="true"><path class="glance" pathLength="1" d="M180 765 C193 744.8 202.7 734.5 225 715 C270.1 675.5 328.8 647.7 385 628 C433.4 611.1 472.6 601.3 525 600 C586.3 598.5 588.2 608.4 645 607 C712.7 605.3 773.2 578.7 825 536 C867.2 501.2 916.7 443 918 388 C918.5 366.1 909.9 346.2 897 329 C881 307.7 867.9 301 845 294" stroke="#fffff4" stroke-width="8" stroke-linecap="round" fill="none"/></svg></div></div>'
 export const stationery='<span class="stationery">'+image()+'</span>'
 export const delivered='<span class="delivered">'+thread+'</span>'

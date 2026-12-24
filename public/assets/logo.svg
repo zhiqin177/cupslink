@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 142 1126 968" width="1126" height="968" role="img" aria-labelledby="title">
+  <title id="title">传声筒 · 轻扬版纸心</title>
+  <defs>
+    <path id="outline" d="M590.4 309
+        C603.6 309.4 616.1 298.7 624.6 289.8
+        C652.1 261 665.2 242.6 701.7 215.1
+        C749.5 179 807.6 155.7 868 154.1
+        C966.5 151.6 1042.3 202.4 1095.6 282.9
+        C1135.9 343.8 1157.7 414.6 1157.9 487.6
+        C1158.1 565.5 1131.2 636.1 1091 701.6
+        C1046 775.1 992.7 837.3 931.1 897
+        C899.4 927.7 800.5 1014.7 766.3 1040
+        C730.1 1066.8 685.2 1096.4 640.1 1097.9
+        C598 1099.2 553 1076.3 515.6 1055.2
+        C472.7 1031.1 423.8 997.8 383.8 968.6
+        C315.1 918.5 255.4 869.3 196.9 807.6
+        C138.2 745.5 84 671.9 64.6 587.1
+        C43.8 496.2 62 405.2 112.2 327.7
+        C163 249.2 247.1 197.9 340.9 199.2
+        C396.8 200 452.1 219.7 499.2 249.3
+        C530.6 268.9 548.2 287.1 567.1 299.9
+        C573.7 304.4 582.3 308.8 590.4 309Z"/>
+    <clipPath id="heart"><use href="#outline"/></clipPath>
+    <linearGradient id="rose" gradientUnits="userSpaceOnUse" x1="182" y1="680" x2="375" y2="947">
+      <stop stop-color="#fdd2e3"/>
+      <stop offset=".52" stop-color="#fbc4de"/>
+      <stop offset="1" stop-color="#fbc5e1"/>
+    </linearGradient>
+    <linearGradient id="lavender" gradientUnits="userSpaceOnUse" x1="735" y1="545" x2="982" y2="806">
+      <stop stop-color="#facfee"/>
+      <stop offset=".35" stop-color="#f9d7f3"/>
+      <stop offset=".73" stop-color="#f3d7f9"/>
+      <stop offset=".9" stop-color="#efd5fa"/>
+      <stop offset="1" stop-color="#f4d1f6"/>
+    </linearGradient>
+    <radialGradient id="blush" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(436 775) rotate(42) scale(326 173)">
+      <stop stop-color="#ffcee1"/>
+      <stop offset=".6" stop-color="#ffcfec" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffd2eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(523 921) rotate(48) scale(205 84)">
+      <stop stop-color="#fff8f9"/>
+      <stop offset=".68" stop-color="#ffebf4" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffe9f3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="540" y1="606" x2="558" y2="869">
+      <stop stop-color="#fbc9d5"/>
+      <stop offset=".45" stop-color="#fdcce4"/>
+      <stop offset="1" stop-color="#fbcde7" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="inside" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(500 625) rotate(20) scale(218 230)">
+      <stop stop-color="#f0b3c6"/>
+      <stop offset=".47" stop-color="#f4c0dd" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f9c6e6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" gradientUnits="userSpaceOnUse" x1="237" y1="360" x2="1100" y2="395">
+      <stop stop-color="#fbcee6"/>
+      <stop offset=".4" stop-color="#f9c5e4"/>
+      <stop offset=".63" stop-color="#facfee"/>
+      <stop offset=".81" stop-color="#facfee"/>
+    </linearGradient>
+    <radialGradient id="peach" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(189 334) rotate(-26) scale(372 251)">
+      <stop stop-color="#fcefdc"/>
+      <stop offset=".58" stop-color="#fce8d8" stop-opacity=".63"/>
+      <stop offset="1" stop-color="#ffe2c2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(843 238) rotate(-10) scale(300 176)">
+      <stop stop-color="#fbe1f5"/>
+      <stop offset="1" stop-color="#fbe2fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="817" y1="258" x2="1008" y2="752">
+      <stop stop-color="#f8bbd4" stop-opacity=".48"/>
+      <stop offset=".55" stop-color="#f8badb" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#e5b4ef" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="apricot" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(48 354) rotate(12) scale(202 300)">
+      <stop stop-color="#ffedbf" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffdbab" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmth" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(469 620) rotate(-6) scale(400 83)">
+      <stop stop-color="#ff9461" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffc283" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="186" y1="752" x2="923" y2="391">
+      <stop stop-color="#fff0cf" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff4d5" stop-opacity=".39"/>
+      <stop offset=".76" stop-color="#fff3cd"/>
+      <stop offset=".95" stop-color="#fff3df" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#fff2e5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fold-shade" gradientUnits="userSpaceOnUse" x1="435" y1="682" x2="755" y2="1042">
+      <stop offset="0" stop-color="#be646f" stop-opacity=".17"/>
+      <stop offset=".31" stop-color="#b2567b" stop-opacity=".33"/>
+      <stop offset=".59" stop-color="#a6517d" stop-opacity=".38"/>
+      <stop offset=".82" stop-color="#ab5173" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#a24c76" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="turn-shade" gradientUnits="userSpaceOnUse" x1="536" y1="870" x2="902" y2="462">
+      <stop offset="0" stop-color="#bf6da8" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#b8658f" stop-opacity=".27"/>
+      <stop offset=".68" stop-color="#c76b91" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#d85566" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="180" y1="765" x2="903" y2="409">
+      <stop offset="0" stop-color="#fff2ed" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#fff5df" stop-opacity=".34"/>
+      <stop offset=".7" stop-color="#fffdf7" stop-opacity=".95"/>
+      <stop offset=".84" stop-color="#fffbee" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff3de" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="817" y1="987" x2="995" y2="818">
+      <stop offset="0" stop-color="#fff1df" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#fff5da" stop-opacity=".85"/>
+      <stop offset=".86" stop-color="#fff9ec" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#fff7e5" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="upper">
+      <path d="M180 765 C193 744.8 202.7 734.5 225 715
+      C270.1 675.5 328.8 647.7 385 628 C433.4 611.1 472.6 601.3 525 600
+      C586.3 598.5 588.2 608.4 645 607 C712.7 605.3 773.2 578.7 825 536
+      C867.2 501.2 916.7 443 918 388 C918.5 366.1 909.9 346.2 897 329
+      C881 307.7 867.9 301 845 294 V120 H22 V836 Q158 812 180 765Z"/>
+    </clipPath>
+    <clipPath id="right">
+      <path d="M439 605 C417 640 406.5 670 407.5 710
+      C408.7 757.6 429.9 809.4 455 850 C490.1 904.1 535.2 955.3 591 990
+      C630.9 1014.8 673.3 1033.5 720 1033.5 C754.5 1033.5 778.4 1020.9 807 1003 L1165 774 1180 750 V140 H405Z"/>
+    </clipPath>
+    <path id="roll" d="M914 420 C901.8 453.6 887.6 485.2 865 514
+      C837.3 549.2 807.7 582.5 774 612 C718 661 700.9 670.3 640 710
+      C609.8 729.6 576.8 752.3 553 780 C529.6 807.3 513.3 837.8 510 874 C456 930 335 811 353 637 L757 364Z"/>
+    <path id="seam" d="M180 765 C193 744.8 202.7 734.5 225 715
+      C270.1 675.5 328.8 647.7 385 628 C433.4 611.1 472.6 601.3 525 600
+      C586.3 598.5 588.2 608.4 645 607 C712.7 605.3 773.2 578.7 825 536
+      C867.2 501.2 916.7 443 918 388 C918.5 366.1 909.9 346.2 897 329
+      C881 307.7 867.9 301 845 294"/>
+    <path id="edge" d="M439 605 C417 640 406.5 670 407.5 710
+      C408.7 757.6 429.9 809.4 455 850 C490.1 904.1 535.2 955.3 591 990
+      C630.9 1014.8 673.3 1033.5 720 1033.5 C754.5 1033.5 778.4 1020.9 807 1003"/>
+    <path id="curl" d="M914 420 C901.8 453.6 887.6 485.2 865 514
+      C837.3 549.2 807.7 582.5 774 612 C718 661 700.9 670.3 640 710
+      C609.8 729.6 576.8 752.3 553 780 C529.6 807.3 513.3 837.8 510 874"/>
+    <filter id="broad" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="37"/>
+    </filter>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="fine" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <use href="#outline" fill="url(#rose)"/>
+  <g clip-path="url(#heart)">
+    <g id="lower-fold" fill="none">
+      <use href="#edge" stroke="url(#fold-shade)" stroke-width="82" filter="url(#broad)"/>
+      <use href="#edge" stroke="url(#fold-shade)" opacity=".46" stroke-width="22" filter="url(#soft)"/>
+    </g>
+    <g id="right-petal" clip-path="url(#right)">
+      <use href="#outline" fill="url(#lavender)"/>
+      <use href="#outline" fill="url(#blush)"/>
+      <path d="M785 1015Q945 875 1015 803" fill="none" stroke="url(#sheen)" stroke-width="10" filter="url(#fine)"/>
+      <path d="M785 1015Q945 875 1015 803" fill="none" stroke="url(#sheen)" stroke-width="2"/>
+      <use href="#curl" fill="none" stroke="url(#turn-shade)" stroke-width="56" filter="url(#broad)"/>
+      <use href="#curl" fill="none" stroke="url(#turn-shade)" stroke-width="24" filter="url(#soft)"/>
+      <use href="#roll" fill="url(#turn)"/>
+      <use href="#roll" fill="url(#inside)"/>
+      <use href="#edge" fill="none" stroke="url(#rim)" stroke-width="5" filter="url(#fine)"/>
+      <use href="#edge" fill="none" stroke="url(#rim)" stroke-width="2.2"/>
+    </g>
+    <use href="#outline" fill="url(#warmth)"/>
+    <g id="left-petal" clip-path="url(#upper)">
+      <use href="#outline" fill="url(#petal)"/>
+    </g>
+    <use href="#outline" fill="url(#peach)"/>
+    <use href="#outline" fill="url(#apricot)"/>
+    <use href="#outline" fill="url(#light)"/>
+    <path fill="none" stroke="url(#sunset)" stroke-width="110" filter="url(#broad)" d="M464 196L570 286 Q903 -67 1112 285 Q1260 532 1060 767"/>
+    <g fill="none" clip-path="url(#upper)">
+      <use href="#seam" stroke="url(#glow)" stroke-width="46" filter="url(#broad)"/>
+      <use href="#seam" stroke="url(#glow)" stroke-width="37" filter="url(#soft)"/>
+      <use href="#seam" stroke="url(#silk)" stroke-width="29" filter="url(#fine)"/>
+    </g>
+    <use href="#seam" fill="none" stroke="url(#silk)" stroke-width="9" filter="url(#fine)"/>
+    <path fill="#fffdfa" d="M180 765 C193 744 203 733 224 714
+      C270 674 329 646 384 626 C433 609 473 599 525 597
+      C586 596 588 602 645 599 C710 596 770 574 822 532
+      C865 498 915.6 442 917 388 C918 366 909 346 896 329
+      C881 308 867 301 845 294 C868 300 881 307 898 329
+      C911 346 919.6 367 919 388 C918 444 868 503 826 537
+      C774 581 713 608 645 609 C588 611 586 600.5 525 601.5
+      C473 603 433 612 385 629 C329 649 271 677 226 716
+      C203 735 194 745 180 765Z"/>
+  </g>
+</svg>

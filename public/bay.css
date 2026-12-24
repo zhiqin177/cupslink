@@ -38,15 +38,8 @@
 .welcomeCopy small{display:block;margin:12px auto 6px;font-size:13px}
 .welcomeCopy .plain{margin-top:4px;color:var(--blue);font-size:15px;font-weight:500}
 .whisperHero{position:relative;isolation:isolate;width:min(96%,49vh,540px);aspect-ratio:1.34;pointer-events:none;display:grid;place-items:center}
-.whisperHero:before{
- content:"";position:absolute;inset:-28% -18%;z-index:-1;
- background:radial-gradient(ellipse 33% 40% at 35% 37%,#ffecd1ac,transparent),
-   radial-gradient(ellipse 25% 30% at 63% 65%,#f3e5efb0,transparent);
-}
-.whisperHero .fold{position:absolute;width:67%;filter:drop-shadow(0 14px 11px #98425718)}
-.fold:after{content:"";position:absolute;inset:95% 24% -2%;background:radial-gradient(ellipse,#a05e791f,transparent 70%)}
+.whisperHero .fold{position:absolute;width:60.16%;aspect-ratio:1126/968}
 .fold svg{position:absolute;inset:0;width:100%}
-.whisperHero .threadLine{position:absolute;z-index:-1;width:138%;left:-19%;top:36%;color:#e8bbaa9e;mask-image:linear-gradient(90deg,transparent,black 26%,black 74%,transparent)}
 @media(max-height:710px),(max-width:360px){
   .welcome header{min-height:54px;padding:5px 14px}
   .welcome .brand{font-size:20px}
@@ -62,7 +55,7 @@
   .welcomeCopy{width:min(36%,360px)}
   .welcomeCopy h1{font-size:clamp(23px,3.65vw,47px)}
   .whisperHero{width:min(54%,84vh)}
-  .whisperHero .fold{width:min(67%,460px)}
+  .whisperHero .fold{width:min(60.16%,413px)}
   .welcome header{padding-inline:5vw}
   .welcome nav{gap:28px}
   .welcome .access{min-width:90px}
@@ -496,14 +489,9 @@ textarea::placeholder,input::placeholder{color:var(--sub)}
 .vStage.editing .vCue{background:#dfefe9;color:#255b50}
 .vStage.cancel .vCue{background:#ffe4da;color:#882e25}
 .vStage .vWave{height:34px}
-.whisperHero .threadLine path{stroke:none}
-.whisperHero .threadLine path:first-child{opacity:.55}
-.whisperHero .threadLine{pointer-events:none}
 
 @media(prefers-reduced-motion:no-preference){
  .welcomeCopy,.whisperHero .fold{animation:appear .55s ease-out both}
- .whisperHero:before{animation:drift 15s ease-in-out infinite alternate}
- .whisperHero .threadLine{animation:floatLine 11s ease-in-out infinite alternate}
  .glance{animation:travel 1.85s .18s cubic-bezier(.35,.18,.58,1) 1}
  .choice .userText:after{transition:transform .34s cubic-bezier(.2,.7,.2,1)}
  button:not(.vMic,.round){transition:scale .18s cubic-bezier(.2,1.55,.41,1),background-color .12s}
@@ -515,8 +503,6 @@ textarea::placeholder,input::placeholder{color:var(--sub)}
 }
 @keyframes enterPanel{from{opacity:.75;translate:0 6px}}
 @keyframes appear{from{opacity:.25;translate:0 9px}to{opacity:1;translate:0 0}}
-@keyframes drift{from{transform:translate(-2%,1%) rotate(-4deg)}to{transform:translate(4%,-3%) rotate(6deg)}}
-@keyframes floatLine{from{transform:translateY(-5px) rotate(-2deg)}to{transform:translateY(7px) rotate(3deg)}}
 @keyframes travel{0%{stroke-dashoffset:.13;opacity:0}15%,75%{opacity:1}100%{stroke-dashoffset:-.99;opacity:0}}
 html.sleep *,html.sleep *:before,body:has(dialog[open]) .welcome *,body:has(dialog[open]) .welcome *:before{animation-play-state:paused!important}
 @media(prefers-contrast:more){:root{--ink:#241628;--sub:#483448;--line:#715b6880}.primary{box-shadow:0 0 0 1px var(--dark)}}

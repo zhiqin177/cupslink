@@ -36,6 +36,14 @@ test('两个人的声音 · 纸心首页与注册、引导、本机登录可用�
   assert.match(start,/两个人的声音/)
   assert.match(start,/class="whisperHero"/)
   assert.match(start,/class="glance"/)
+  assert.match(start,/src="\/assets\/logo\.svg\?v=lift10"/)
+  assert.doesNotMatch(start,/threadLine/)
+  const logo=read('assets/logo.svg').toString()
+  assert.match(logo,/<path id="outline"/)
+  assert.doesNotMatch(logo,/<(?:image|foreignObject|script)\b|data:|href="(?!#)/i)
+  for(const name of ['README.md','README.en.md']){
+    assert.match(read('../'+name).toString(),/<img src="public\/assets\/logo\.svg"/)
+  }
   assert.doesNotMatch(start,/cottonMark|pearl|duet|ribbonHero|ribbonMark/)
   assert.doesNotMatch(start,/bay\.png|poster/)
   assert.match(start,/href="\/monitor"/)
