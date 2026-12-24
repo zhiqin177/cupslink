@@ -7,8 +7,8 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {mkdtempSync,mkdirSync,rmSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const dir=mkdtempSync(join(tmpdir(),'cups-bay-db-'))
-const evidence=process.env.CUPS_EVIDENCE||mkdtempSync(join(tmpdir(),'cups-bay-images-'))
+const dir=mkdtempSync(join(tmpdir(),'cups-voices-db-'))
+const evidence=process.env.CUPS_EVIDENCE||mkdtempSync(join(tmpdir(),'cups-voices-images-'))
 mkdirSync(evidence,{recursive:true})
 const app=runtime({path:dir,port:0})
 let browser
@@ -32,6 +32,19 @@ try{
   const shot=async name=>{
     await p.waitForTimeout(120)
     const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('.typing:not(body),.context,.scene,.sc,.trial,.sheetBody,.mailbox')].filter(x=>x.scrollWidth>x.clientWidth+2).map(x=>[x.className,x.clientWidth,x.scrollWidth]))
+    // Catch legacy blue and violet fills, including dialog controls.
+    const cool=await p.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>{
+      if(!el.getClientRects().length)return false
+      const [r,g,b,a=1]=getComputedStyle(el).backgroundColor.match(/[.0-9]+/g)?.map(Number)||[]
+      return a>0&&b>r+55&&b>g+55
+    }).map(el=>[el.localName,el.getAttribute('class'),getComputedStyle(el).backgroundColor]))
+    assert.deepEqual(cool,[])
+    // Only a horizontal row should distribute extra space to a primary action.
+    const stretched=await $('#sheet .primary:visible').evaluateAll(buttons=>buttons.filter(el=>{
+      const parent=getComputedStyle(el.parentElement)
+      return parent.display.includes('flex')&&parent.flexDirection==='column'&&getComputedStyle(el).flexGrow!=='0'
+    }).map(el=>el.textContent))
+    assert.deepEqual(stretched,[],name)
     console.log(name,overflow)
     await p.screenshot({path:join(evidence,name+'.png'),animations:'disabled'})
     assert.deepEqual(overflow,[])
@@ -55,19 +68,42 @@ try{
     await $('.primary.confirm').waitFor()
   }
   await p.goto(origin)
-  await $('.poster').evaluate(el=>el.decode())
+  await $('.whisperHero .paperHeart').waitFor()
   await p.evaluate(()=>navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true))
   await p.reload()
-  await $('.poster').evaluate(el=>el.decode())
+  await $('.whisperHero .paperHeart').waitFor()
   assert.ok(await p.evaluate(()=>!!navigator.serviceWorker.controller))
   assert.deepEqual(await p.evaluate(()=>caches.keys()),[])
+  const manifest=await p.evaluate(async()=>fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json()))
+  for (const {src,sizes} of [...manifest.icons,{src:await $('link[rel=icon]').getAttribute('href')}]) {
+    const dimensions=await p.evaluate(async src=>{
+      const img=new Image()
+      img.src=src
+      await img.decode()
+      if(src.includes('talk.svg')){
+        const canvas=document.createElement('canvas')
+        const ctx=canvas.getContext('2d')
+        ctx.drawImage(img,0,0,16,16)
+        if(ctx.getImageData(8,8,1,1).data[3]<200)throw Error('Empty favicon')
+      }
+      return img.naturalWidth+'x'+img.naturalHeight
+    },src)
+    if(sizes)assert.equal(dimensions,sizes)
+  }
+  await p.waitForTimeout(900)
   await shot('01-welcome')
   await view(320,568);await shot('01-small')
   await view(1280,800);await shot('01-wide')
   await view()
   await go('login');await shot('02-login');await close()
   await go('register');await shot('03-register');await close()
-  await go('guide');await shot('04-guide');await close()
+  await go('guide');await shot('04-guide')
+  await view(320,568)
+  const third=$('#sheet li:last-child p')
+  assert.equal(await third.innerText(),'点快进调时间，点昵称换身份。')
+  assert.ok(await third.evaluate(el=>el.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(el).lineHeight))))
+  await shot('04-guide-small')
+  await close();await view()
   await go('demo')
   await box.waitFor()
   await shot('05-trial')
@@ -77,11 +113,30 @@ try{
   await p.mouse.move(hold.x+69,hold.y+25);await p.mouse.down()
   await $('.vStage.recording').waitFor()
   await p.waitForTimeout(1800)
+  const knot=$('.voicePaper .heartSeat')
+  const anchor=await knot.boundingBox()
+  assert.ok(anchor.y+anchor.height < (await $('.vStatus').boundingBox()).y)
+  assert.ok(Math.abs(anchor.x+anchor.width/2-195)<1)
+  assert.equal(await $('.liveSilk path').count(),4)
+  assert.equal(await $('.voicePaper .ic').count(),0)
+  assert.match(await $('.liveSilk path').first().getAttribute('d'),/^M0\.0 [0-9.]+Q/)
+  assert.equal(await $('.voicePaper.rest').count(),0)
+  assert.equal(await $('.vWave i,.pearl,.duet,.resonance,.seal').count(),0)
   await shot('06-voice')
   await p.mouse.move(90,690,{steps:5})
   await $('.vStage.cancel').waitFor()
+  assert.deepEqual(await knot.boundingBox(),anchor)
   await p.mouse.up()
   await $('.vStage').waitFor({state:'hidden'})
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await view(390,395)
+  await $('.vMic').click()
+  await $('.vStage.handsfree').waitFor()
+  assert.equal(await $('.vStage .vWave').isVisible(),false)
+  assert.ok(await $('.vStage').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
+  await $('.vStage [data-v=cancel]').click()
+  await p.emulateMedia({reducedMotion:'no-preference'})
+  await view()
   await go('more');await shot('07-more')
   await go('settings');await shot('08-settings')
   await go('pair');await shot('09-pair');await close()
@@ -115,6 +170,7 @@ try{
   assert.equal(await $('.choice input:checked').count(),0)
   const pick=text=>$('.choice').filter({hasText:text}).first().click()
   await pick('相机');await pick('沿江')
+  await p.waitForTimeout(380);await shot('14-selected')
   await go('attach')
   assert.doesNotMatch(await $('#sheet').innerText(),forbidden)
   assert.equal(await $('.choice input:checked').count(),0)
@@ -140,12 +196,23 @@ try{
   assert.equal(confirmed.length,0)
   await $('.primary.confirm').click()
   await $('.queuedHint').waitFor()
+  assert.equal(await $('.journey').count(),1)
+  assert.equal(await $('.delivered').count(),0)
   await shot('18-queued')
-  await go('clock');await go('advance:35');await go('switch:1')
+  await go('clock')
+  await shot('18-clock')
+  const advance=$('[data-go="advance:35"]')
+  for(const [w,h] of [[390,844],[320,568],[1280,800]]){
+    await view(w,h)
+    const {height}=await advance.boundingBox()
+    assert.ok(height>=48&&height<=52)
+  }
+  await view();await go('advance:35');await go('switch:1')
   await $('.postmark').waitFor()
   assert.equal(confirmed.length,1)
   assert.doesNotMatch(await $('#app').innerText(),forbidden)
   assert.equal(await $('.raw').count(),1)
+  assert.equal(await $('.delivered').count(),1)
   await shot('19-mail')
   await view(1280,800);await shot('20-wide-mail')
   await $('.letterActions .primary').click()

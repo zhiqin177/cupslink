@@ -1,5 +1,5 @@
 import {runs} from './segments.js'
-import {brand,icon,hero,strip,stamp} from './art.js'
+import {brand,icon,hero,stationery,delivered,thread as flourish} from './art.js'
 export const privateSite=globalThis.document?.documentElement?.dataset?.private==='true'
 export const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 export const btn=(action,label,cls='soft',glyph='',attrs='')=>`<button type="button" class="${cls}" data-go="${esc(action)}" ${attrs}>${glyph?icon(glyph):''}${label}</button>`
@@ -31,24 +31,20 @@ export const unanswered=s=>s.mail.filter(m=>!m.mine&&!s.flags[m.id]?.seen&&!s.fl
 export const feedbackDue=(s,m)=>!m.parent&&m.status==='sent'&&Number.isFinite(m.delivered)&&m.delivered+172800000<=live(s)&&!s.flags[m.id]?.direct
 export const linked=s=>s.pair?.active && s.pair.allowed.some(k=>k!=='原文')
 export function landing(){
-  if(privateSite)return `<div class="cover"><div class="seascape">${hero}${brand}</div>
-    <header>${btn('privacy','隐私说明','plain')}</header>
-    <section class="hero"><h1>你那里，<br>也起风了吗？</h1>
-      <p>把想说的话写成信，等对方方便时送达。</p>
-      ${btn('login','登录'+icon('arrow'),'primary')}
-      <small>仅限两位受邀者</small>
-      ${btn('register','使用专属激活码','plain')}
-    </section></div>`
-  return `<div class="cover"><div class="seascape">${hero}${brand}</div>
-    <header>${btn('guide','怎么玩','plain')}${btn('login','登录','outline')}</header>
-    <section class="hero">
-      <h1>你那里，<br>也起风了吗？</h1>
-      <p>先说给自己听。想让对方知道的，<br>再挑几句，寄成一封信。</p>
-      ${btn('demo',icon('arrow')+'双人试玩','primary')}
-      <small>一个人就能体验两端，只使用虚构资料</small>
-      ${btn('register','创建本机账号','plain')}
+  const start=privateSite?btn('login','登录','primary','arrow'):btn('demo','双人试玩','primary','arrow')
+  return `<div class="welcome">
+    <header><b class="brand identity">传声筒</b><nav aria-label="开始使用">${privateSite?btn('privacy','隐私说明','plain'):btn('guide','怎么玩','plain')+btn('login','登录','access')}</nav></header>
+    <section class="invitation">
+      ${hero}
+      <div class="welcomeCopy">
+        <h1>两个人的声音</h1>
+        <p>先在私聊里，说给自己听。<br>再挑几句，写封信给对方。</p>
+        ${start}
+        <small>${privateSite?'仅限两位受邀者':'一个人就能体验两端，请用虚构资料'}</small>
+        ${btn('register',privateSite?'使用专属激活码':'创建本机账号','plain')}
+      </div>
     </section>
-    <footer>${btn('privacy','隐私说明','plain')}<a href="/monitor" target="_blank" rel="noopener">运行状态</a></footer>
+    ${privateSite?'':`<footer>${btn('privacy','隐私说明','plain','lock')}<a href="/monitor" target="_blank" rel="noopener">运行状态${icon('arrow',15)}</a></footer>`}
   </div>`
 }
 export function shell(states,index) {
@@ -64,7 +60,7 @@ function dock(s,v) {
   const entries=[['chat','私聊',0],['inbox','我的信箱',unanswered(s).length],['list','共同清单',alerts(s).length+s.list.filter(i=>i.proposal&&!i.proposal.mine).length]]
   return `<div class="dock">${brand}<nav class="wide" aria-label="${esc(s.name)}的空间">${entries.map(([key,label,n])=>
     btn('tab:'+key,icon(key==='inbox'?'mail':key,20)+label+badge(n),v.page===key?'active':'','',v.page===key?'aria-current="page"':'')
-  ).join('')}</nav>${btn('settings','个人设置','wide','tune')}<div class="shore wide" aria-hidden="true"></div>${picker}</div>`
+  ).join('')}</nav>${btn('settings','个人设置','wide','tune')}<div class="ripple wide" aria-hidden="true">${flourish}</div>${picker}</div>`
 }
 export const badge=n=>n?`<b class="count" aria-label="${n} 条待查看">${n}</b>`:''
 function banner(s){
@@ -104,8 +100,8 @@ function bubbles(t,s,archive=false,compact=false,display) {
     const cls='spoken'+(row.lock?' blocked':'')
     return archive?`<span class="${cls}">${label}</span>`:btn('part:'+t.id+'.'+row.start,label,cls,'','title="选择、排除或管理记忆"')
   }).join('')
-  return `<div class="turn"><div class="bubble">${bubbles}</div></div>
-    ${ai&&!compact?`<div class="hear"><div class="listener">${icon('wave',19)}倾听助手<small>${t.cloud?"文字助手":t.fallback?"规则回复 · 已回退":privateSite?"规则回复":"本机规则" }</small></div>
+  return `<div class="turn" data-turn="${esc(t.id)}"><div class="bubble">${bubbles}</div></div>
+    ${ai&&!compact?`<div class="hear"><div class="listener">${icon('listen',19)}倾听助手<small>${t.cloud?"文字助手":t.fallback?"规则回复 · 已回退":privateSite?"规则回复":"本机规则" }</small></div>
     <div class="reply">${showText(t.cloud?ai.text:display||ai.text)}</div>
     ${display&&t.cloud?'<div class="ref muted">语气辅助 · '+showText(display)+'</div>':''}
     ${ref?btn('mem:'+ref.id,(t.cloud?'相关记忆「':'参考了「')+esc(ref.text.slice(0,19))+'」','ref plain','book'):''}</div>`:''}`
@@ -137,6 +133,7 @@ function records(s){
   return `<aside popover class="records" id="chatRecords"><h2>对话记录</h2>${btn('fresh','新对话','outline','plus')}
   <div class="roomLinks">${records||'<p>还没有对话记录</p>'}</div>${brief('仅自己可见')}</aside>`
 }
+const quietIntro=`<div class="vIntro">${stationery}<div class="reply">今天，想从哪里说起？</div><p>我在听。只说一句也可以。</p></div>`
 function conversation(s,v){
   const room=s.rooms.at(-1)
   const active=room.turns.length
@@ -148,12 +145,11 @@ function conversation(s,v){
     btn(action,icon('pen',17)+(draft?'继续草稿':active?'选句写信':'直接写信'),'short')
   const text=`<textarea aria-label="${active?'私聊输入':'与倾听助手私聊'}" maxlength="1500" name="text" rows="1" placeholder="${active?'接着说…':'今天想聊点什么？'}" required></textarea>`
   const submit=`<button class="round" aria-label="发送到私聊" ${v.input?.trim()?'':'disabled'}>${icon('up',20)}</button>`
-  const empty=`<div class="vIntro"><div class="listenTop">${icon('wave',19)}倾听助手</div><div class="reply">今天想聊点什么？</div></div>`
   const offer=room.turns.at(-1)?.offer&&!room.declined&&linked(s)&&!room.blocked
   const start=room.turns[0]?.at
   const day=date(start,s,'day')
   const time=Number.isFinite(start)?`<time class="chatDate">${day===date(live(s),s,'day')?'今天':day}　${date(start,s)}</time>`:''
-  const body=`<section class="scroll sc dialogue">${banner(s)}${active?`<div class="log">${time}${history(room,s,false,true,v.once)}</div>`:empty}
+  const body=`<section class="scroll sc dialogue">${banner(s)}${active?`<div class="log">${time}${history(room,s,false,true,v.once)}</div>`:quietIntro}
     ${offer?'<div class="offer">'+btn('decline','只想聊聊','soft')+write+'</div>':''}
     ${room.blocked?btn('fresh','新对话','plain','plus'):''}</section>
     <form data-submit="chat" class="composer write">
@@ -204,17 +200,17 @@ function thread(m,s,v) {
   const at=date(m.delivered,s,true)
   const receipt=m.mine&&m.parent&&sent&&parent&&!s.flags[parent.id]?.later
   const delivery=m.mine?
-    queued?`<div class="line">${brief('待投递','clock')}${btn('cancel:'+m.id,'取消发送','plain alert')}</div>
-      <small>${date(m.sentAt,s,true)} 确认发送</small>`:brief('已送达　·　'+at,'check'):
-    `<div class="postmark"><div><h3>${peer}的${m.parent?'回信':'来信'}</h3><time>${at}<span class="desktopMeta"> /　${mailMeta(m)}</span></time></div>${stamp}</div>`
+    queued?`<div class="line">${brief('待投递','clock')}<span class="journey">${flourish}</span>${btn('cancel:'+m.id,'取消发送','plain alert')}</div>
+      <small>${date(m.sentAt,s,true)} 确认发送</small>`:`<div class="postmark">${brief('已送达　·　'+at,'check')}${delivered}</div>`:
+    `<div class="postmark"><div><h3>${peer}的${m.parent?'回信':'来信'}</h3><time>已送达 · ${at}<span class="desktopMeta"> /　${mailMeta(m)}</span></time></div>${sent?delivered:stationery}</div>`
   const reason=m.status==='cancelled'?'这封信没有送达'+peer+'。':m.status==='expired'?'这封信在 48 小时内未能送达。<br>'+peer+'没有收到它。':'共享约定发生变化，这封信没有送达。'
-  if(!sent&&!queued&&v.result!==false)return `<article class="thread">${resultCard(m.status==='cancelled'?'已取消发送':'信件已失效',reason,m.status==='cancelled'?'check':'clock')}${btn('returnMail','返回收件箱','primary')}${m.status!=='cancelled'?btn('tab:chat','回到私聊','plain'):''}</article>`
+  if(!sent&&!queued&&v.result!==false)return `<article class="thread">${resultCard(m.status==='cancelled'?'已取消发送':'信件已失效',reason,m.status==='cancelled'?'x':'clock')}${btn('returnMail','返回收件箱','primary')}${m.status!=='cancelled'?btn('tab:chat','回到私聊','plain'):''}</article>`
   const link=m.parent&&parent?btn('locate:'+parent.id,'查看'+(parent.mine?'我发的信':'收到的信')+icon('chev'),'jump','mail'):''
   const replies=s.mail.filter(x=>x.parent===m.id&&!s.flags[x.id]?.later)
   const preview=receipt?`<time>${date(parent.delivered,s,true)}</time>${letter(parent,s,false,false)}
-    ${brief('我的回信已送达　·　'+at,'check')}${letter(m,s,false,false)}`:
+    <div class="postmark">${brief('我的回信已送达　·　'+at,'check')}${delivered}</div>${letter(m,s,false,false)}`:
     `<div class="activity ${queued?'queued':''}">${sent||queued?delivery:brief(status[m.status]+' · '+reason,'clock')}</div>${letter(m,s)}${link}`
-  return `<article class="thread ${receipt?'receipt':''}" data-mail="${m.id}">
+  return `<article data-state="${esc(m.status)}" data-side="${m.mine?'out':'in'}" class="thread ${receipt?'receipt':''}" data-mail="${m.id}">
     ${preview}
     ${queued?`<p class="queuedHint">${waiting(m)}按对方的收件时间送达。确认后满 <span class="unit">48 小时</span><span class="unit">仍未送达，</span>这封信才会失效。</p>
       ${s.demo?btn('clock','推进试玩时间','soft','fast'):''}`:''}
@@ -247,7 +243,7 @@ function inbox(s,v) {
     const time=day===today?date(t,s):day
     return btn('detail:'+m.id,`<span class="line"><b>${label}</b><small>${time}</small></span><span>${esc(m.lines?.[0]||'还没动笔')}</span>`,selected===m?'current':'')
   }).join('')
-  const empty=`<div class="empty">${stamp}
+  const empty=`<div class="empty">${stationery}
     <h3>${v.filter==='all'?'信箱里静悄悄的':draft?'还没有草稿':v.filter==='later'?'暂时没有搁置的来信':'还没有寄出信件'}</h3>
     <p>${v.filter==='all'?'新的近况和回信都会出现在这里。':draft?'未发送的草稿仅自己可见。':'有空再来就好。'}</p>
     <b>我的收件时间　${hours(s)}</b>${btn('hours','收件时间','outline','clock')}</div>`
@@ -264,13 +260,13 @@ function list(s){
   const editable=s.pair?.active
   return `${heading(s,'list')}<div class="scroll promises">${banner(s)}${s.list.length?s.list.map(item=>{
     const p=item.proposal,alarm=s.flags[item.id]?.alarm
-    return `<article class="entry">${strip}
+    return `<article class="entry">
     ${item.value?`<div class="entryBody">${brief('双方已确认','check')}${listValue(item.value)}
     <div class="line">${editable&&!p?btn('propose:'+item.id,'修改','plain'):''}
     ${btn((alarm&&alarm<=live(s)?'dismiss:':'alarm:')+item.id,alarm?alarm<=live(s)?'提醒到啦 · 知道了':'提醒 '+date(alarm,s,true):'提醒我','plain')}</div></div>`:''}
     ${p?`<div class="entryBody">${brief((p.mine?'等待对方确认':esc(s.pair.peer)+'提议')+(item.value?'变更':''),'list')}${listValue(p.value)}
     ${editable&&p.mine?btn('reject:'+item.id,'撤销提议','plain alert'):''}</div>
     ${editable&&!p.mine?`<div class="row">${btn('reject:'+item.id,'暂不同意','outline')}${btn('accept:'+item.id,'确认约定','primary')}</div>`:''}`:''}</article>`
-  }).join(''):`<div class="empty">${strip}<h3>把期待写在一起</h3><p>下次见面，或一件想一起做的小事。<br>双方确认后，才会成为共同约定。</p></div>`}
+  }).join(''):`<div class="empty">${stationery}<h3>把期待写在一起</h3><p>下次见面，或一件想一起做的小事。<br>双方确认后，才会成为共同约定。</p></div>`}
   ${editable?btn('propose','提出新约定',s.list.length?'soft':'primary','plus'):''}</div>`
 }

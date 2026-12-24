@@ -36,6 +36,7 @@ test('默认服务仅在本机运行，不提供外部助手或公开注册资�
   const turn=(await state(left)).rooms.at(-1).turns.at(-1)
   assert.equal(turn.cloud,undefined)
   const b=await state(right)
+  assert.deepEqual([a.name,b.name],['小满','阿川'])
   assert.equal(b.mail.length,0)
   assert.equal(b.rooms.at(-1).turns.length,0)
 })

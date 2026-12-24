@@ -85,3 +85,17 @@ artifacts/
 *.ogg
 *.flac
 *.pcm
+
+# Local captures, browser state, exported sessions and audio
+screenshots/
+evidence/
+recordings/
+traces/
+playwright/.auth/
+storageState*.json
+*.webarchive
+*.heic
+*.aac
+*.caf
+*.opus
+*.raw

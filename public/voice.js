@@ -1,10 +1,44 @@
-import {icon} from './art.js'
+import {icon,voiceHeart} from './art.js'
 import {esc} from './view.js'
 import {holdTime,moved,destination,dwell} from './gesture.js'
 import {microphone,maxSeconds,transcribe,discardVoice} from './capture.js'
 
-// The microphone glyph is embedded so the recording control needs no external assets.
-const mic='<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.3" y="2.25" width="7.4" height="12.1" rx="3.7"/><path d="M5 10.7a7 7 0 0 0 14 0M12 17.7V22m-3.5 0h7"/></svg>'
+const mic='<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="12.4" rx="4"/><path d="M4.75 10.5v.7a7.25 7.25 0 0 0 14.5 0v-.7M12 18.5v3.25m-3.2 0h6.4"/></svg>'
+// Read the recent level envelope from the centre out. Sampling the envelope
+// at successively older instants moves peaks without animating silent input.
+const sampleMs=1000/30,historySize=19
+function cord(levels,echo=false){
+  const top=[],bottom=[]
+  const count=levels.length-1
+  // Keep both roots behind the opaque paper, including at maximum level.
+  for(let i=0;i<=count;i++){
+    const t=i/count,x=240*t
+    const envelope=Math.min(1,t*5)**2*(1-t*t)
+    const y=44+(echo?2.3:-1.5)*(1-t*t)+levels[i]*envelope*(echo?-18:36)
+    const half=(echo ? .45 : .92)*(1-t**1.7)
+    top.push([x,y-half])
+    bottom.push([x,y+half])
+  }
+  // Quadratic arcs share tangents at neighbouring sample midpoints.
+  function edge(points){
+    const point=([x,y])=>x.toFixed(1)+' '+y.toFixed(2)
+    let d=point(points[0])
+    for(let i=1;i<count;i++){
+      const [x,y]=points[i],next=points[i+1]
+      d+='Q'+point(points[i])+' '+point([(x+next[0])/2,(y+next[1])/2])
+    }
+    return d+'L'+point(points[count])
+  }
+  return 'M'+edge(top)+'L'+edge(bottom.reverse())+'Z'
+}
+const quiet=Array(historySize).fill(0)
+const still=[cord(quiet),cord(quiet,true)]
+const wing=`<svg class="liveSilk" viewBox="0 0 240 88" preserveAspectRatio="none">
+  <path d="${still[0]}"/><path class="silkEcho" d="${still[1]}"/>
+</svg>`
+const liveHeart=`<div class="voicePaper rest" aria-hidden="true">
+  ${wing}<div class="heartSeat">${voiceHeart}</div>${wing}
+</div>`
 const action=(name,label,style='soft')=>'<button type="button" data-v="'+name+'" class="'+style+'">'+label+'</button>'
 const buttons=(name,label,cancel='取消')=>'<div class="vButtons">'+action('cancel',cancel)+action(name,label,'primary')+'</div>'
 const status=(text,glyph='')=>'<div class="vStatus"><b>'+glyph+text+'</b><span class="private">'+icon('lock',15)+'仅自己可见</span></div>'
@@ -173,23 +207,44 @@ export function voiceInput({read,resize,submit}){
       s.phase='live'
       s.start=performance.now()
       const header=status('正在听 <span class="time" aria-hidden="true">00:00</span>','<i class="vDot"></i>')
-      const wave='<div aria-hidden="true" class="vWave">'+'<i></i>'.repeat(45)+'</div>'
+      // Keep the original gesture targets and footer at their established heights.
+      const spacer='<div aria-hidden="true" class="vWave"></div>'
       if(hold){
         const targets=[target('cancel',icon('x',18)+'上滑取消'),target('edit',icon('pen',17)+'滑到这里编辑')]
         if(press.flip)targets.reverse()
-        show('recording',header+'<div class="vTargets">'+targets.join('')+'</div>'+wave+'<div class="vCue" role="status">松开转文字到私聊</div>')
-      }else show('handsfree',header+wave+copy(s.draft?'完成后可插入，保留已写内容。':'完成后只填入输入框。')+buttons('finish','完成'))
-      const meter=[...stage.querySelectorAll('.vWave i')],levels=meter.map(()=>3)
+        show('recording',liveHeart+header+'<div class="vTargets">'+targets.join('')+'</div>'+spacer+'<div class="vCue" role="status">松开转文字到私聊</div>')
+      }else show('handsfree',liveHeart+header+spacer+copy(s.draft?'完成后可插入，保留已写内容。':'完成后只填入输入框。')+buttons('finish','完成'))
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+      const paper=stage.querySelector('.voicePaper')
+      const wings=paper.querySelectorAll('.liveSilk')
+      const levels=quiet.slice()
+      let level=0,rest=true
       const time=stage.querySelector('.time')
       s.clock=setInterval(()=>{
         if(!active(s))return
         const elapsed=(performance.now()-s.start)/1000
         if(elapsed>=maxSeconds)return error(s,'long')
-        time.textContent='00:'+String(Math.floor(elapsed)).padStart(2,'0')
-        levels.shift()
-        levels.push(3+Math.min(29,Math.round(Math.sqrt(s.input.level())*42)))
-        meter.forEach((el,i)=>el.style.height=levels[i]+'px')
-      },50)
+        const clock='00:'+String(Math.floor(elapsed)).padStart(2,'0')
+        if(time.textContent!==clock)time.textContent=clock
+        if(document.hidden)return
+        const energy=reduced.matches?0:s.input.level()
+        const target=energy<.003?0:Math.min(1,energy**.58*1.85)
+        if(!target&&rest)return
+        if(reduced.matches){level=0;levels.fill(0)}
+        level+=(target-level)*(target>level ? .48 : .3)
+        if(level<.012)level=0
+        levels.pop()
+        levels.unshift(level*Math.sin(elapsed*Math.PI*6.6))
+        rest=!level&&!levels.some(Boolean)
+        paper.classList.toggle('rest',rest)
+        if(!rest)paper.classList.add('sounding')
+        paper.style.setProperty('--energy',level?level.toFixed(3):'0')
+        const paths=rest?still:[cord(levels),cord(levels,true)]
+        for(const svg of wings){
+          svg.firstElementChild.setAttribute('d',paths[0])
+          svg.lastElementChild.setAttribute('d',paths[1])
+        }
+      },sampleMs)
     }catch(err){problem(s,err)}
   }
   function aim(x,y){

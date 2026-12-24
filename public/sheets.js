@@ -1,5 +1,5 @@
 import {candidates,runs,refOf} from './segments.js'
-import {icon,strip,stamp} from './art.js'
+import {icon,strip,stationery,thread} from './art.js'
 import {privateSite,alerts,unanswered,showText,brief,btn,tool,esc,parts,date,hours,live,letter,linked,listValue,history,attachments,names} from './view.js'
 const field=(label,name,value='',max=180,props='')=>`<label>${label}<input name="${name}" value="${esc(value)}" maxlength="${max}" ${props}></label>`
 const pass=(next=false)=>field('密码','password','',128,'type="password" required minlength="8" autocomplete="'+(next?'new':'current')+'-password" title="至少 8 位，请使用独立的密码"')
@@ -50,7 +50,7 @@ function choices(s,quote=false) {
     <div class="statusRow">${person(quote?'原作者':'给',quote?s.name:s.pair.peer)}${hidden?`<span class="hidden">${icon('lock',15)}已排除 ${hidden} 段</span>`:''}</div>
     <p class="note">${quote?'最近的在前。原话会连同署名一起发出。':s.cloudAssist?'最近的在前。文字助手只整理勾选的片段，可截取后再生成。':'最近的在前，写信时按说话顺序排列。'}</p>
     ${all.length?list('me'):empty}
-    ${ai?'<h3 class="listenTop">'+icon('wave',17)+'倾听助手的话</h3>'+ai:''}
+    ${ai?'<h3 class="listenTop">'+icon('listen',17)+'倾听助手的话</h3>'+ai:''}
     ${!quote&&!s.pair.allowed.includes('原文')?note('双方尚未共同允许附原文。'):''}${err}
    </div>${tools}
    ${quote?foot('<button class="primary" disabled>附上 0 条原文</button>',btn('detach','不附原文')):foot('<button disabled class="primary">生成草稿</button>',btn('manual','直接手写'))}`,quote?'attach':'draft')
@@ -79,7 +79,7 @@ function editPage(s,d,original) {
     `${quoteMenu(s,d.quotes?.length)}<div id="quoted">${attachments(d,s,true)}</div>`
   const topic=original?'':`<label class="setting inlineField">话题<select name="topic">${options(s.pair.allowed.filter(k=>k!=='原文'),d.topic)}</select>${icon('chev',16)}</label>
     <label class="setting inlineField tone">基调<input aria-label="基调，可删除" name="tone" maxlength="15" value="${esc(d.tone)}" placeholder="可选">${icon('pen',17)}</label>`
-  const top=original?'<div class="recip">回给'+peer+'</div>':stamp+person('给',s.pair.peer)+'<div class="meta">'+icon('lock',15)+(d.ai?(d.cloud?'文字助手整理 · 请核对原意':'按规则整理 · 请核对原意'):'只有你能看到这份草稿')+'</div>'
+  const top=original?'<div class="recip">回给'+peer+'</div>':stationery+person('给',s.pair.peer)+'<div class="meta">'+icon('lock',15)+(d.ai?(d.cloud?'文字助手整理 · 请核对原意':'按规则整理 · 请核对原意'):'只有你能看到这份草稿')+'</div>'
   const back=original?'close':'redo:'+d.id
   return page(title(original?'亲笔回信':'编辑草稿',back,btn('close',original?'稍后写':'收起','bare'))+context+
     `<div class="sc pad ${original?'responses':'edit'}">
@@ -106,7 +106,7 @@ function proofPage(s,d) {
   return `<form data-submit="confirm" class="proof scene review">
     ${title(d.parent?'核对回信':'最后核对','edit:'+d.id,tool('close','保存草稿并退出','close'))}
     <div class="sc pad proofBody" tabindex="0">
-      <p class="intro proofNotice" role="status">${icon('mail',16)}<span>${why}</span></p>
+      <p class="intro proofNotice" role="status">${icon("mail",20)}<span>${why}</span></p>
       ${letter(d,s,true)}
       <div class="when">${icon('clock',18)}<div><b>${when}</b><p class="note">送达前可取消。<span class="unit">确认满 48 小时</span><span class="unit">仍未送达，</span><span class="unit">信件才失效。</span></p></div></div>
       <div class="endNames route">${names(s)}</div>${err}
@@ -146,10 +146,10 @@ export function sheetContent(mode,id,s){
           fresh?'创建并进入':'登录',btn(fresh?'login':'register',fresh?'已有账号':privateSite?'激活账号':'创建账号','outline'))]
     }
     case 'guide':return ['双人试玩',strip+`<h3>一个人，体验两端</h3>
-      <ol><li><b>用纸杯甲的身份私聊</b>${note('点「选句写信」，私聊不会自动发出。')}</li>
-      <li><b>选几句，或者直接手写</b>${note('编辑后，核对收件人和信件再确认。')}</li>
-      <li><b>切换到纸杯乙，亲笔回信</b>${note('用快进推进试玩时间，点昵称切换身份。')}</li></ol>
-      <p class="tip">每次试玩使用一对新的虚构账号，数据与普通账号隔离，最多保留 24 小时。</p>
+      <ol><li><b>用小满的身份私聊</b>${note('点「选句写信」，<span class="phrase">私聊不会自动发出。</span>')}</li>
+      <li><b>选几句，或者直接手写</b>${note('核对收件人和信件，<span class="phrase">确认后再寄出。</span>')}</li>
+      <li><b>切换到阿川，亲笔回信</b>${note('点快进调时间，<span class="phrase">点昵称换身份。</span>')}</li></ol>
+      <p class="tip">每次试玩新建一对虚构账号。<span class="phrase">数据与普通账号隔离，</span><span class="phrase">最多保留 <span class="duration">24 小时。</span></span></p>
       <div class="submitRow">${s?btn('close','继续试玩','primary'):btn('demo','双人试玩'+icon('arrow'),'primary')}</div>`]
     case 'privacy':return ['你的话，由你决定',stack(
       cloudSetting(s),
@@ -205,10 +205,14 @@ export function sheetContent(mode,id,s){
         note('支持跨午夜。起止相同代表全天。全天免打扰时暂停收件。未送达的信排队满 48 小时会失效。'),'保存时间')]}
     case 'clock':{
       if(!s.demo||!p)return ['无法快进',note('仅限已配对的试玩账号')]
-      const now=live(s)
-      return ['推进试玩时间',strip+`<h4>${date(now,s,'day')}</h4><h3>${date(now,s)}</h3>${note('只改变这对虚构账号的时钟。')}
-       ${btn('advance:35','快进 35 分钟，到 '+date(now+35*60000,s),'primary')}
-       ${[[10,'10 分钟'],[60,'1 小时'],[1440,'24 小时'],[2880,'48 小时']].map(([n,t])=>menu('advance:'+n,'＋ '+t,'',date(now+n*60000,s,true))).join('')}`]
+      const now=live(s),later=now+35*60000
+      const moment=(label,t)=>`<div><small>${label}</small><strong>${date(t,s)}</strong><small>${date(t,s,'day')}</small></div>`
+      return ['推进试玩时间',`<div class="clockSpan">
+        ${moment('当前',now)}${thread}${moment('快进后',later)}
+      </div>
+      ${note('只改变这对虚构账号的时钟。')}
+      ${btn('advance:35','快进 <span class="duration">35 分钟</span>','primary','fast','aria-label="快进 35 分钟，到 '+date(later,s,true)+'"')}
+      ${[[10,'10 分钟'],[60,'1 小时'],[1440,'24 小时'],[2880,'48 小时']].map(([n,t])=>menu('advance:'+n,'<span class="duration">＋ '+t+'</span>','',date(now+n*60000,s,true))).join('')}`]
     }
     case 'choose':
     case 'attach':
@@ -275,8 +279,8 @@ export function sheetContent(mode,id,s){
     case 'calm':return ['给自己留一段话',form('privateNote',stack(brief('这里只保存私稿，没有分享入口。'),
       `<textarea name="text" rows="5" maxlength="800" aria-label="私稿">${esc(r.note??'我想先停一停，等心情平复了再好好说。')}</textarea>`),'保存在私聊里')]
     case 'erase':return ['删除我的全部数据',form('erase',stack(privateSite?note('删除后激活码不能复用。'):'',note('账号、私聊、记忆、共享卡片和清单会被清除。所有登录会话失效，无法恢复。对方主动保存的个人记忆不受影响。'),pass()),'永久删除',btn('close','返回','outline'),true)]
-    case 'leave':return ['退出'+(s.demo?'双人试玩':'登录'),strip+
-      `<h3>${s.demo?'要离开纸杯甲和纸杯乙吗？':'要退出当前账号吗？'}</h3>${note(s.demo?'下次试玩会创建一对新的虚构账号。<br>请不要在试玩中填写真实信息。':'本标签页的登录将结束。')}
+    case 'leave':return ['退出'+(s.demo?'双人试玩':'登录'),
+      `<h3>${s.demo?'要离开小满和阿川吗？':'要退出当前账号吗？'}</h3>${note(s.demo?'下次试玩会创建一对新的虚构账号。<br>请不要在试玩中填写真实信息。':'本标签页的登录将结束。')}
       <div class="submitRow vertical">${btn('close',s.demo?'继续试玩':'继续使用','primary')}${btn('logout','确认退出','danger')}</div>`]
     default:{
       const a={

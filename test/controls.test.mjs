@@ -42,7 +42,7 @@ test('界面 · 选句逐条授权，收件方 HTML 不含未选材料，脚本�
   assert.equal((html.match(/<textarea/g)||[]).length,1)
   assert.match(html,/帮我拟一句/)
   assert.doesNotMatch(html,/确认回复/)
-  assert.match(landing(),/你那里，.*也起风了吗？/)
+  assert.match(landing(),/两个人的声音/)
 })
 test('界面 · 到期提醒直接清除，另一端不显示提醒状态',t=>{
   const {call,state,bond}=scene(t)

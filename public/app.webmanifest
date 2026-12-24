@@ -1,1 +1,29 @@
-{"name":"传声筒 · cupslink","short_name":"传声筒","display":"standalone","start_url":"/","lang":"zh-CN","theme_color":"#fffefb","background_color":"#fffefb","icons":[{"src":"/assets/talk-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/talk-512.png","sizes":"512x512","type":"image/png"},{"src":"/assets/talk.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "传声筒",
+  "short_name": "传声筒",
+  "display": "standalone",
+  "start_url": "/",
+  "lang": "zh-CN",
+  "theme_color": "#fffdfb",
+  "background_color": "#fffdfb",
+  "icons": [
+    {
+      "src": "/assets/talk-192.png?v=lift10",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/talk-512.png?v=lift10",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/tide-512.png?v=lift10",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

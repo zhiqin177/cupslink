@@ -4,6 +4,47 @@ import {rangeSheet,sheetHtml,steps} from './sheets.js'
 const $=sel=>document.querySelector(sel)
 const root=$('#app'),sheet=$('#sheet')
 let tokens=[],states=[],views=[],selected=0,modal=null,busy=false,syncing=false,epoch=0,timer
+// Short, interruptible entrances. Never keep the previous page for a crossfade.
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const moving=new Set()
+function play(el,id,frames,duration=200,elapsed=0){
+  if(!el?.animate||document.hidden||reduced.matches||elapsed>=duration)return
+  for(const a of el.getAnimations())if(a.id===id)a.cancel()
+  const a=el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.27,1)',id})
+  if(elapsed>0)a.currentTime=elapsed
+  moving.add(a)
+  a.onfinish=a.oncancel=()=>moving.delete(a)
+}
+function settleMotion(){
+  document.documentElement.classList.toggle('sleep',document.hidden)
+  if(reduced.matches||document.hidden)for(const a of moving)a.cancel()
+}
+settleMotion()
+reduced.addEventListener?.('change',settleMotion)
+document.addEventListener('visibilitychange',settleMotion)
+function reveal(el,back=false){
+  // Keep the dialog opaque so the previous page never bleeds through the text.
+  if(el===sheet)return play(el,'navigate',[{translate:back?'-7px 0':'0 9px'},{translate:'0 0'}],185)
+  play(el,'navigate',[{opacity:.63,translate:back?'-7px 0':'0 9px'},{opacity:1,translate:'0 0'}],185)
+}
+function presentMail(p,v){
+  const letter=p.querySelector('.thread[data-mail]')
+  if(!letter){delete v.presentation;return}
+  const {mail,state,side}=letter.dataset
+  const key=mail+':'+state
+  // Marking a letter as seen can refresh its DOM during the entrance.
+  if(key!==v.presentation?.key)v.presentation={key,start:performance.now()}
+  const elapsed=performance.now()-v.presentation.start
+  const paper=letter.querySelector('.paper')
+  const badge=letter.querySelector('.journey,.delivered')
+  if(state==='queued'){
+    play(paper,'fold',[{opacity:.6,scale:'1 .94'},{opacity:1,scale:'1 1'}],300,elapsed)
+    play(badge,'waiting',[{opacity:.3,scale:'.42 1'},{opacity:.85,scale:'1 1'}],415,elapsed)
+  }else if(state==='sent'){
+    if(side==='in')play(paper,'unfold',[{opacity:.52,translate:'0 -9px',clipPath:'inset(0 0 33% 0)'},{opacity:1,translate:'0 0',clipPath:'inset(0)'}],425,elapsed)
+    play(badge,'delivered',[{opacity:0,translate:'-24px 4px'},{opacity:1,translate:'0 0'}],390,elapsed)
+  }
+}
 let composing=false
 let voice
 // Progressive loading keeps text available on an older running server too.
@@ -47,6 +88,7 @@ function toast(text){
   timer=setTimeout(()=>{el.textContent='';reserveNotice()},3200)
 }
 function close(){
+  const returning=sheet.open
   clearTimeout(modal?.autosave)
   modal=null
   sheet.close()
@@ -66,6 +108,7 @@ function close(){
     }
     delete v.topAtOpen
   }
+  if(returning)reveal(root.querySelector(".workspace,.welcomeCopy"),true)
 }
 function focusTitle(){
   sheet.scrollTop=0
@@ -102,6 +145,7 @@ function open(mode,id='',i=selected,body) {
     root.replaceChildren()
     toast('')
   }
+  reveal(sheet)
   focusTitle()
   validateUI()
   measureProof()
@@ -214,6 +258,7 @@ function returnFromPicker(){
   modal=prev
   sheet.replaceChildren(parent)
   sheet.dataset.layout=layout
+  reveal(sheet,true)
   focusTitle()
   sheet.scrollTop=scroll
   if(sheet.querySelector('.sc'))sheet.querySelector('.sc').scrollTop=y
@@ -310,6 +355,8 @@ function render(i,scroll) {
   const left=p.querySelector('.summaries,.roomLinks')?.scrollTop||0
   const focus=p.contains(document.activeElement)&&document.activeElement.name==='text'?document.activeElement:null
   const range=focus?[focus.selectionStart,focus.selectionEnd]:null
+  const previous=p.dataset.page
+  p.dataset.page=v.page
   p.innerHTML=station(s,v)
   const prompt=!!(s.voiceAssist&&!s.demo&&!v.input&&!v.voiceNotified&&v.page==='chat')
   voice?.mount(p.querySelector('.composer'),prompt)
@@ -332,6 +379,9 @@ function render(i,scroll) {
     },{passive:true})
   }
   scroller.scrollTop=scroll==='bottom'||v.page==='chat'&&v.follow?scroller.scrollHeight:scroll?0:old
+  if(v.page==='inbox')presentMail(p,v)
+  else delete v.presentation
+  if(previous!==v.page&&!focus)reveal(p.querySelector('.workspace'),v.page==='chat'&&!!previous)
 }
 function build(){
   if(!states[selected])return
@@ -372,9 +422,19 @@ function changed(i,s,scroll){
   if(n>v.alarms&&!sheet.open)toast('共同清单里有一条提醒')
   v.alarms=n
   if(s.demo&&s.mail.some(m=>m.mine&&m.status==='sent'&&!old.mail.some(x=>x.id===m.id&&x.status==='sent')))v.newForPeer=true
+  const prior=old.rooms.at(-1),current=s.rooms.at(-1)
+  const appended=v.page==='chat'&&prior?.id===current?.id&&current?.turns.length>prior?.turns.length
   states[i]=s
   if(rel)Object.assign(v,{focus:null,newForPeer:false,uncertain:null,filter:'all'})
   render(i,scroll)
+  if(appended&&!sheet.open&&v.follow){
+    const fresh=pane(i)?.querySelector('.log .turn:not(:has(~ .turn))')
+    if(fresh&&fresh.dataset.turn===current.turns.at(-1).id){
+      const frames=[{opacity:.3,translate:'0 -7px'},{opacity:1,translate:'0 0'}]
+      play(fresh,'arrival',frames,250)
+      if(fresh.nextElementSibling?.matches('.hear'))play(fresh.nextElementSibling,'answer',frames,325)
+    }
+  }
 }
 const pollCursor=new WeakMap()
 async function sync(){
@@ -548,6 +608,7 @@ async function act(action,i,f,target) {
       measureProof()
       if(sheet.querySelector('.moreToReview'))return act('moreProof',i)
       const proof=sheet.querySelector('.proof')
+      play(proof.querySelector('.paper'),'gather',[{scale:'1 1'},{scale:'.98 .92',opacity:.7}],225)
       proof.querySelectorAll('button').forEach(b=>b.disabled=true)
       proof.querySelector('.proofNotice').textContent='正在提交，请稍候。'
       proof.querySelector('.submitRow').innerHTML='<button class="primary" disabled>正在提交…</button>'

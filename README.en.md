@@ -1,55 +1,21 @@
 <h1 align="center">
-  <img src="public/assets/talk-192.png" width="86" alt=""><br>
-  cupslink · 传声筒
+  <img src="public/assets/talk-192.png" width="60" alt=""><br>
+  Cupslink · 传声筒
 </h1>
 
 <p align="center">
   <strong>A mailbox for long-distance couples.</strong><br>
-  You choose which words to share. Your partner chooses when to receive them.
+  Talk things through in private. You choose what to send, and your partner chooses when to receive it.
 </p>
 
 <p align="center">
-  <a href="package.json"><img src="https://img.shields.io/github/package-json/v/zhiqin177/cupslink?label=version&amp;color=3C7496" alt="cupslink version"></a>
-  <a href="#run-locally"><img src="https://img.shields.io/badge/Node.js-22.16%2B-39755D" alt="Node.js 22.16+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-387B52" alt="MIT License"></a>
+  <a href="#run-locally"><strong>Run locally</strong></a> ·
+  <a href="#send-a-letter">Try both roles</a> ·
+  <a href="docs/guide.md">Guide (中文)</a> ·
+  <a href="README.md">简体中文</a>
 </p>
 
-<p align="center">
-  <a href="#run-locally"><strong>Run locally</strong></a> · <a href="#send-a-letter">Try both roles</a> · <a href="docs/guide.md">Guide (中文)</a><br>
-  <sub><a href="README.md">简体中文</a> · <strong>English</strong></sub>
-</p>
-
-<p align="center">
-  <a href="#send-a-letter"><img src="docs/images/cover.jpg" width="760" alt="The home screen shows two paper cups connected by a thread across a bay"></a>
-</p>
-
----
-
-## Send a letter
-
-It’s **18:25**. You’ve rewritten a proposal three times today. You’d like to tell your partner how tired you are, but keep the thought of quitting to yourself. You write, “Can we talk when you’re free?” Your partner’s mailbox opens at **19:00**. That’s when the letter arrives.
-
-[Start the local service](#run-locally), then choose **双人试玩** on the home screen. You can switch between two fictional accounts on one page. The interface is in Simplified Chinese.
-
-| ① Choose a passage | ② Check the letter | ③ Open the inbox |
-| :---: | :---: | :---: |
-| ![Cup A’s private chat marks the passage about quitting as excluded](docs/images/compose.png) | ![Cup A reviews three lines of text with no excerpts attached](docs/images/confirm.png) | ![At 19:00, Cup B receives the three lines that Cup A approved](docs/images/inbox.png) |
-
-1. **Write as Cup A (纸杯甲).** Choose **选句写信**, pick the passages you want to share and tap **生成草稿** to draft a letter. Excluded passages stay out of the picker. Choose **直接手写** to write from scratch.
-2. **Check what will arrive.** Edit the draft and tap **核对预览** to review the recipient, text, attached excerpts and timing. Tap **确认发给纸杯乙** to confirm. The default delay is at least 10 minutes. You can cancel before delivery under **我的信箱 → 我发的**.
-3. **Read as Cup B (纸杯乙).** Tap **快进** to advance the clock by **35 minutes**. Switch to Cup B, open **我的信箱** and choose **写回信**. Review and confirm the reply, then switch back to Cup A to see it. [View an example reply](docs/images/reply.png).
-
-The trial clock moves only when you advance it. Switch to Cup B before you fast-forward and the inbox will still be empty.
-
-## What you can decide together
-
-| Action | What happens |
-| --- | --- |
-| Choose topics to share | Only topics both people allow are available. Quoting a chat also requires mutual permission. The sender chooses the exact excerpts for each letter. |
-| Set a time zone, delivery hours and quiet hours | Delivery follows the recipient’s local time. Quiet hours take precedence. An undelivered letter expires 48 hours after confirmation. |
-| Read, mute or save a letter for later | The sender sees delivery status. When you read the letter and what you do with it stay private. |
-| Suggest meeting on Saturday in the shared list | Your partner confirms the plan and any changes. Mentioning a date in chat leaves the list unchanged. |
-| Pause delivery or unpair | Either person can pause. This voids pending letters in both directions. Both must agree to resume. Unpairing clears shared content and preserves each person’s private chats and memories. |
+![The Cupslink home screen. Choose 双人试玩 to try both roles on one computer.](docs/images/home.png)
 
 ## Run locally
 
@@ -69,7 +35,43 @@ Open [the home screen](http://127.0.0.1:4327/) or [start a two-person trial](htt
 
 > The service listens on loopback by default. Both people need to use the same running instance. Starting separate copies on two devices creates independent mailboxes. The installable web app (PWA) still needs the service and does not queue messages offline.
 
-### Optional Mandarin transcription
+## Send a letter
+
+At **18:25**, Xiaoman (小满) has rewritten a proposal three times. She wants to tell Achuan (阿川) she’s tired and would love a call. The thought of quitting stays in her private chat. Achuan’s mailbox opens at **19:00**.
+
+Choose **双人试玩** on the home screen or [open the trial](http://127.0.0.1:4327/trial). Tap the names to switch between the two fictional accounts. The interface is in Simplified Chinese.
+
+| Chat | Select | Review |
+| :---: | :---: | :---: |
+| ![Xiaoman’s comment about quitting is excluded](docs/images/chat.png) | ![Two passages selected, no quotations attached](docs/images/select.png) | ![Xiaoman reviews the three lines she edited](docs/images/preview.png) |
+
+1. As Xiaoman, choose **选句写信**, select the two available passages and tap **生成草稿**. You can also write from scratch with **直接手写**.
+2. Edit the draft. Tap **核对预览** to check the recipient, text, quotations and timing. Tap **确认发给阿川** to queue the letter.
+3. Switch to Achuan. His inbox is still empty. Before delivery Xiaoman can cancel the letter under **我的信箱 → 我发的**.
+
+| Advance | Receive | Reply |
+| :---: | :---: | :---: |
+| ![Advancing the trial clock by 35 minutes to 19:00](docs/images/clock.png) | ![Achuan receives exactly the approved text](docs/images/letter.png) | ![Xiaoman reads Achuan’s reply](docs/images/replied.png) |
+
+Tap **快进 → 快进 35 分钟**. The trial clock moves only when you advance it. Open Achuan’s inbox, tap **写回信** and write a reply. Choose **核对回信 → 确认回给小满**, then switch back to Xiaoman.
+
+## What you can decide together
+
+| Action | What happens |
+| --- | --- |
+| Choose topics to share | Only topics both people allow are available. Quoting a chat also requires mutual permission. The sender chooses the exact excerpts for each letter. |
+| Set a time zone, delivery hours and quiet hours | Delivery follows the recipient’s local time. Quiet hours take precedence. An undelivered letter expires 48 hours after confirmation. |
+| Read, mute or save a letter for later | The sender sees delivery status. When you read the letter and what you do with it stay private. |
+| Suggest meeting on Saturday in the shared list | Your partner confirms the plan and any changes. Mentioning a date in chat leaves the list unchanged. |
+| Pause delivery or unpair | Either person can pause. This voids pending letters in both directions. Both must agree to resume. Unpairing clears shared content and preserves each person’s private chats and memories. |
+
+For example, in **个人设置 → 收件与免打扰**, set the time zone to `Asia/Shanghai`, with delivery hours of `19:00–22:00`. A letter confirmed at 18:25 in that zone clears the default 10-minute delay at 18:35. It arrives at 19:00 if permissions still allow it and quiet hours are off.
+
+## Optional Mandarin transcription
+
+<p align="center">
+  <img src="docs/images/voice.png" width="390" alt="Recording card with a live waveform and gestures to cancel or edit">
+</p>
 
 You’ll need a platform supported by sherpa-onnx, a microphone, a browser that permits microphone access, `curl` and a build of `tar` with bzip2 support. Stop the service, then run the following commands. The installer downloads and verifies a separate archive containing the model and sample audio (about 163 MB).
 
@@ -114,6 +116,6 @@ The real transcription test is skipped when the model is absent. [Workflow tests
 
 ## Credits and license
 
-Created by [臻.](https://github.com/zhiqin177) · [MIT License](LICENSE)
+Created by [zhiqin177](https://github.com/zhiqin177) · [MIT License](LICENSE)
 
 The icons draw on [Figma Simple Design System](https://github.com/figma/sds) and [Feather](https://github.com/feathericons/feather). Local transcription uses [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and SenseVoiceSmall. The model and sample audio download separately. See the [third-party notices](THIRD_PARTY_NOTICES.md) for their terms.

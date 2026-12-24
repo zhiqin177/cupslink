@@ -31,43 +31,16 @@ button:disabled{cursor:default}
 .danger{border-color:#ecb6a4}
 .plain,a{color:var(--pine);font-weight:500;font-size:14px}
 button.alert,.alert,.danger,.warning{color:var(--red)}
-button:disabled.primary{background:#e9edeb;color:#61767b}button:disabled.primary .ico{display:none}
+button:disabled.primary{background:#e9edeb;color:#61767b}
 .tool{width:44px;height:44px;flex:none}
 button:focus-visible,a:focus-visible{border-radius:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ico{display:inline-block;flex:none;vertical-align:middle;width:var(--size,20px);height:var(--size,20px);background-color:currentColor;-webkit-mask:var(--glyph) center / contain no-repeat;mask:var(--glyph) center / contain no-repeat}
-.i-cup{--glyph:url("/assets/Icons/cup.svg")}
-.i-chat{--glyph:url("/assets/Icons/chat.svg")}
-.i-mail{--glyph:url("/assets/Icons/mail.svg")}
-.i-list{--glyph:url("/assets/Icons/list.svg")}
-.i-lock{--glyph:url("/assets/Icons/lock.svg")}
-.i-clock{--glyph:url("/assets/Icons/clock.svg")}
-.i-tune{--glyph:url("/assets/Icons/tune.svg")}
-.i-history{--glyph:url("/assets/Icons/history.svg")}
-.i-pen{--glyph:url("/assets/Icons/pen.svg")}
-.i-arrow{--glyph:url("/assets/Icons/arrow.svg")}
-.i-back{--glyph:url("/assets/Icons/back.svg")}
-.i-close{--glyph:url("/assets/Icons/close.svg")}
-.i-check{--glyph:url("/assets/Icons/check.svg")}
-.i-chev{--glyph:url("/assets/Icons/chev.svg")}
-.i-up{--glyph:url("/assets/Icons/up.svg")}
-.i-book{--glyph:url("/assets/Icons/book.svg")}
-.i-fast{--glyph:url("/assets/Icons/fast.svg")}
-.i-moon{--glyph:url("/assets/Icons/moon.svg")}
-.i-sun{--glyph:url("/assets/Icons/sun.svg")}
-.i-alert{--glyph:url("/assets/Icons/alert.svg")}
-.i-plus{--glyph:url("/assets/Icons/plus.svg")}
-.i-wave{--glyph:url("/assets/Icons/wave.svg")}
-.i-clip{--glyph:url("/assets/Icons/clip.svg")}
-.i-more{--glyph:url("/assets/Icons/more.svg")}
-.s15{--size:15px}.s16{--size:16px}.s17{--size:17px}.s18{--size:18px}.s19{--size:19px}.s20{--size:20px}.s21{--size:21px}.s22{--size:22px}.s24{--size:24px}.s28{--size:28px}.s34{--size:34px}
 .brand{display:inline-flex;align-items:center;gap:9px;font:700 21px/32px var(--song);color:white}
 .strip{width:100%}
 .row,.line,.brief,.listener,.tools{display:flex;align-items:center}
 .line{justify-content:space-between;gap:10px}
 .row{gap:12px;flex-wrap:wrap}
 .brief{font:400 14px/24px "PingFang SC","Noto Sans SC",sans-serif;gap:7px;color:var(--pine)}
-.brief>.ico{align-self:flex-start;margin-top:3px}
 .stack{display:flex;flex-direction:column;gap:20px}
 .tip,.support{padding:15px 16px;background:var(--foam);border-radius:15px}
 .tip>*+*,.support>*+*{margin-top:10px}
@@ -128,7 +101,6 @@ button:focus-visible,a:focus-visible{border-radius:10px}
 .switcher .chosen{background:var(--paper);color:var(--night)}
 .dot{position:absolute;width:7px;height:7px;right:0;top:1px;background:#ffa67a;border-radius:50%}
 .timeControl{margin-left:auto;gap:5px;white-space:nowrap}
-.timeControl .ico{color:var(--gold);--size:16px}
 nav{grid-row:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:calc(80px + var(--bottom));padding:7px 0 calc(10px + var(--bottom));border-top:1px solid var(--rule);background:white}
 nav button{flex-direction:column;gap:1px;font-size:13px;line-height:24px;font-weight:500;color:var(--sub);justify-content:flex-start}
 .navIcon{width:46px;height:30px;border-radius:20px;position:relative;display:grid;place-items:center}
@@ -141,7 +113,6 @@ nav .active .navIcon{background:var(--foam)}
 .heading{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:16px calc(var(--g) - 11px) 10px var(--g)}
 .tools{flex:none;margin-right:0}
 .heading h2{font-size:25px;line-height:36px}
-.tools .ico{--size:22px}
 .notice{display:flex;width:100%;margin-bottom:22px;font-size:15px}
 
 /* M07 · S09 · M08–M12 */
@@ -185,7 +156,7 @@ nav .active .navIcon{background:var(--foam)}
 .jump{min-height:78px;color:var(--pine);font-weight:500}
 .jump>.i-chev{margin-left:auto}
 .menu small{margin-left:auto;text-align:right;width:auto}
-.menu .i-chev,.inlineField .ico,.topic .ico{color:var(--sub)}
+.menu .i-chev{color:var(--sub)}
 .otherMail{margin-top:42px;border-top:1px solid var(--rule);padding:18px 0}
 .otherMail .current{display:none}
 .otherMail button,.summaries button,.records>.roomLinks button{width:100%;flex-direction:column;align-items:stretch;text-align:left;gap:8px;padding:16px 12px;border-bottom:1px solid var(--rule);font-size:15px}
@@ -225,7 +196,6 @@ dialog[open]{display:flex;flex-direction:column}
 .sheetHead h2,.review h2{grid-area:1/2;font:600 19px/28px "PingFang SC","Noto Sans SC",sans-serif;text-align:center}
 .tool[data-go=close]:last-child{grid-area:1/3}
 .sheetHead .tool:first-child,.review header button:first-of-type{grid-area:1/1}
-.tool .i-back{--size:22px}
 dialog:is([data-layout=leave],[data-layout=register],[data-layout=login],[data-layout=guide],[data-layout=privacy],[data-layout=cancel]) .sheetHead .tool:first-child{display:none}
 #sheetTitle{outline:0}
 .sheetBody,.sheetBody>form{display:flex;flex-direction:column;flex:1 0 auto}
@@ -322,7 +292,7 @@ label.toggle{display:flex;justify-content:space-between;align-items:center;font-
   .switcher{grid-area:2/1/3/3;padding:4px;gap:0;border-radius:14px}
   .switcher button{min-height:42px;font-size:16px}
   .timeControl{grid-area:3/1/4/3;justify-self:start;margin:6px 0 0 13px;gap:10px}
-  .timeControl .ico{--size:20px}.timeLabel{font-size:15px}
+  .timeLabel{font-size:15px}
   .soloName{margin:48px 0 0 12px;font-size:19px}
   nav{display:flex;flex-direction:column;background:none;border:0;margin:35px 0;padding:0;gap:12px;flex:none}
   .dock nav button,.dock [data-go=settings]{justify-content:flex-start;flex-direction:row;font-size:16px;min-height:52px;color:white;padding-left:15px;gap:16px;border-radius:13px}
